@@ -20,9 +20,25 @@ Website: https://joeybacus.github.io/kardex/
 
 1. Install **Python 3** from <https://www.python.org/downloads/>. On Windows, tick "Add Python to PATH".
 2. Download this project ([ZIP](https://github.com/joeybacus/kardex/archive/refs/heads/main.zip)) and unzip it.
-3. Double-click **`Kardex Browser.command`** (Mac) or **`Kardex Browser.bat`** (Windows).
-   - On a Mac the first time, right-click, choose **Open**, then **Open** again.
-   - The first run installs `openpyxl` automatically.
+3. Double-click **`Kardex Browser.command`** (Mac) or **`Kardex Browser.bat`** (Windows). The first run installs `openpyxl` automatically.
+
+### Mac: "Not Opened" / "Apple could not verify…"
+
+macOS blocks programs downloaded from the internet that aren't from the App Store or signed by a registered developer. Allow it once:
+
+1. Double-click `Kardex Browser.command`. When the warning appears, click **Done**.
+2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+3. Next to *"Kardex Browser.command" was blocked*, click **Open Anyway**, then **Open Anyway** again and enter your Mac password.
+
+After that, double-clicking works normally. To skip the warning entirely, run it from Terminal instead:
+
+```bash
+python3 ~/Downloads/kardex-main/kardex_browser.py
+```
+
+### Windows: "Windows protected your PC"
+
+Click **More info**, then **Run anyway**.
 
 Or from a terminal:
 
