@@ -37,7 +37,10 @@ This installs **Kardex Browser.app** in `~/Applications` (so it's in Launchpad a
 
 ### Mac: "Not Opened" / "Apple could not verify…"
 
-macOS blocks programs downloaded from the internet that aren't from the App Store or signed by a registered developer. Allow it once:
+macOS blocks programs downloaded from the internet that aren't from the App Store or signed by a registered developer. Either:
+
+- follow **`MAC - READ ME FIRST.txt`** in the ZIP: two lines to paste into Terminal, one to remove the block from the `kardex-main` folder and one to build and open the app; or
+- allow it once in System Settings:
 
 1. Double-click `Kardex Browser.command`. When the warning appears, click **Done**.
 2. Open **System Settings → Privacy & Security** and scroll down to **Security**.

@@ -50,6 +50,11 @@
   .muted { color: var(--muted); font-size: 0.9rem; }
   footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
   a { color: var(--accent); }
+  .cmd { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 1em; }
+  .cmd code { flex: 1 1 260px; padding: 8px 10px; }
+  .cmd button { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+                border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -59,10 +64,11 @@
   <p class="lead">See the nurses' latest kardex for every patient on your census, straight from the wards' Google Drive folders. A free desktop program for Mac and Windows.</p>
 
   <div class="buttons">
-    <a class="btn primary" href="https://github.com/joeybacus/kardex/archive/refs/heads/main.zip">Download (ZIP)</a>
+    <a class="btn" id="mac-btn" href="#mac-install" hidden>Install on this Mac</a>
+    <a class="btn primary" id="zip-btn" href="https://github.com/joeybacus/kardex/archive/refs/heads/main.zip">Download (ZIP)</a>
     <a class="btn" href="https://github.com/joeybacus/kardex">View on GitHub</a>
   </div>
-  <p class="muted">Needs Python 3 (free from python.org). Nothing to sign in to.</p>
+  <p class="muted" id="needs">Needs Python 3 (free from python.org). Nothing to sign in to.</p>
 
   <h2>What you see</h2>
   <div class="card demo" aria-label="Example of the patient list, with made-up patients">
@@ -88,10 +94,11 @@
     </ul>
   </div>
 
-  <h2>Install on a Mac (easiest)</h2>
+  <h2 id="mac-install">Install on a Mac (easiest)</h2>
   <div class="card">
-    <p style="margin-top:0">Open <strong>Terminal</strong>, paste this line and press Return:</p>
-    <p><code>curl -fsSL https://joeybacus.github.io/kardex/install.sh | bash</code></p>
+    <p style="margin-top:0">Open <strong>Terminal</strong> (⌘‑Space, type Terminal), paste this line and press Return:</p>
+    <div class="cmd"><code id="install-cmd">curl -fsSL https://joeybacus.github.io/kardex/install.sh | bash</code>
+      <button type="button" id="copy-btn">Copy</button></div>
     <p style="margin-bottom:0">It installs <strong>Kardex Browser</strong> as a Mac app in your Applications folder (find it in Launchpad or Spotlight), adds it to your Desktop and opens it, with no "Apple could not verify" warning. To pin it, right-click its Dock icon → Options → <strong>Keep in Dock</strong>. Run the same line again any time to update; your settings are kept.</p>
   </div>
 
@@ -130,5 +137,28 @@
 
   <footer>Kardex Browser · <a href="https://github.com/joeybacus/kardex">source on GitHub</a></footer>
 </main>
+<script>
+  // On a Mac, lead with the Terminal installer: a downloaded ZIP gets macOS's
+  // "Apple could not verify" block, the installer doesn't.
+  (function () {
+    var ua = navigator.userAgent || "";
+    var isMac = /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) && !("ontouchend" in document);
+    if (isMac) {
+      var mac = document.getElementById("mac-btn"), zip = document.getElementById("zip-btn");
+      mac.hidden = false; mac.className = "btn primary";
+      zip.className = "btn"; zip.textContent = "ZIP (for Windows)";
+      document.getElementById("needs").textContent =
+        "On a Mac, use the one-line installer below: it avoids the \u201cApple could not verify\u201d warning. Needs Python 3 from python.org.";
+    }
+    var btn = document.getElementById("copy-btn");
+    btn.addEventListener("click", function () {
+      var text = document.getElementById("install-cmd").textContent;
+      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { window.prompt("Copy this line:", text); });
+      } else { window.prompt("Copy this line:", text); }
+    });
+  })();
+</script>
 </body>
 </html>

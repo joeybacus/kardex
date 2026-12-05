@@ -1,0 +1,36 @@
+BACUS KARDEX BROWSER — MAC: READ ME FIRST
+=========================================
+
+Double-clicking "Kardex Browser.command" in this folder shows
+"Apple could not verify ... Not Opened". macOS does that to every
+program downloaded with a web browser unless it's signed by a paid
+Apple developer account, and a file in this ZIP can't switch it off
+for itself.
+
+Fix it once, in Terminal:
+
+1. Open Terminal (press Cmd+Space, type Terminal, press Return).
+
+2. Copy this line, paste it into Terminal and press Return.
+   It removes the "downloaded from the internet" flag from this folder only:
+
+   xattr -dr com.apple.quarantine ~/Downloads/kardex-main
+
+3. Then copy this line, paste it and press Return.
+   It builds "Kardex Browser.app" in your Applications folder and opens it:
+
+   bash ~/Downloads/kardex-main/make_app.sh ~/Applications && open ~/Applications/"Kardex Browser.app"
+
+From then on, open Kardex Browser from Applications, Launchpad or Spotlight.
+You can delete this kardex-main folder and the ZIP afterwards.
+
+If your Mac saved the folder somewhere else or under another name
+(for example "kardex-main 2"), change ~/Downloads/kardex-main in both
+lines to match.
+
+EVEN EASIER (no ZIP at all): paste this one line into Terminal instead.
+It downloads, installs, opens, and updates the app whenever you run it again:
+
+   curl -fsSL https://joeybacus.github.io/kardex/install.sh | bash
+
+Windows users: ignore this file and double-click "Kardex Browser.bat".
