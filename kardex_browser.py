@@ -74,9 +74,45 @@ DRIVE_DATE_LEEWAY_HOURS = 40
 # Google Drive access (public "anyone with the link" items, no login needed)
 # ----------------------------------------------------------------------------
 
+_SSL_CTX = None
+
+
+def ssl_context():
+    """Certificates for https downloads.
+
+    Python from python.org on a Mac ships without trusted root certificates until its
+    "Install Certificates" step is run, which gives CERTIFICATE_VERIFY_FAILED. So use
+    certifi's certificates when available, otherwise the Mac's own system roots."""
+    global _SSL_CTX
+    if _SSL_CTX is not None:
+        return _SSL_CTX
+    import ssl
+    try:
+        import certifi
+        _SSL_CTX = ssl.create_default_context(cafile=certifi.where())
+        return _SSL_CTX
+    except Exception:  # noqa: BLE001
+        pass
+    ctx = ssl.create_default_context()
+    if sys.platform == "darwin" and not ctx.get_ca_certs():
+        pem = APP_DIR / "macos-root-certificates.pem"
+        try:
+            APP_DIR.mkdir(parents=True, exist_ok=True)
+            out = subprocess.run(
+                ["/usr/bin/security", "find-certificate", "-a", "-p",
+                 "/System/Library/Keychains/SystemRootCertificates.keychain"],
+                capture_output=True, check=True, timeout=30).stdout
+            pem.write_bytes(out)
+            ctx.load_verify_locations(cafile=str(pem))
+        except Exception:  # noqa: BLE001
+            pass
+    _SSL_CTX = ctx
+    return ctx
+
+
 def http_get(url: str, timeout: int = 60) -> bytes:
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=timeout, context=ssl_context()) as r:
         return r.read()
 
 
