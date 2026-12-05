@@ -18,6 +18,18 @@ Website: https://joeybacus.github.io/kardex/
 
 ## Install
 
+### Mac, the easy way (no security warning)
+
+Open **Terminal** and paste:
+
+```bash
+curl -fsSL https://joeybacus.github.io/kardex/install.sh | bash
+```
+
+This puts the app in `~/KardexBrowser`, adds a **Kardex Browser** shortcut to your Desktop and opens the app. From then on, double-click the shortcut. Run the same line again any time to update; your settings are kept.
+
+### Download the ZIP (Mac or Windows)
+
 1. Install **Python 3** from <https://www.python.org/downloads/>. On Windows, tick "Add Python to PATH".
 2. Download this project ([ZIP](https://github.com/joeybacus/kardex/archive/refs/heads/main.zip)) and unzip it.
 3. Double-click **`Kardex Browser.command`** (Mac) or **`Kardex Browser.bat`** (Windows). The first run installs `openpyxl` automatically.
