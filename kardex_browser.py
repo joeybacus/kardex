@@ -47,7 +47,13 @@ except ImportError:  # pragma: no cover — first run on a new computer
         _sp.check_call([sys.executable, "-m", "pip", "install", "--user", "openpyxl"])
         import openpyxl
     except Exception:
-        print("Could not install openpyxl. Run:  python3 -m pip install openpyxl")
+        _msg = f"Could not install openpyxl. In Terminal, run:\n\n{sys.executable} -m pip install openpyxl"
+        print(_msg)
+        try:  # opened as an app there is no Terminal window, so show it too
+            _r = tk.Tk(); _r.withdraw()
+            messagebox.showerror("Kardex Browser", _msg)
+        except Exception:
+            pass
         sys.exit(1)
 
 APP_DIR = Path.home() / ".kardex_browser"

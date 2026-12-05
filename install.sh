@@ -3,11 +3,12 @@
 #
 #   curl -fsSL https://joeybacus.github.io/kardex/install.sh | bash
 #
-# Downloads the latest Kardex Browser into ~/KardexBrowser (or $KARDEX_DIR).
-# Files fetched with curl don't get macOS's "downloaded from the internet"
-# quarantine flag, so "Kardex Browser.command" then opens with a double-click,
-# with no "Apple could not verify" warning. Run the same line again to update;
-# your settings in ~/.kardex_browser are kept.
+# Downloads the latest Kardex Browser into ~/KardexBrowser (or $KARDEX_DIR) and
+# builds "Kardex Browser.app" in ~/Applications, with a shortcut on the Desktop.
+# The app is built on this Mac, so it has no "downloaded from the internet"
+# quarantine flag and opens with a double-click, with no "Apple could not
+# verify" warning. Run the same line again to update; your settings in
+# ~/.kardex_browser are kept.
 set -euo pipefail
 
 DEST="${KARDEX_DIR:-$HOME/KardexBrowser}"
@@ -25,15 +26,22 @@ chmod +x "$DEST/Kardex Browser.command" "$DEST/kardex_browser.py"
 # In case an older copy here came from a browser download:
 xattr -dr com.apple.quarantine "$DEST" 2>/dev/null || true
 
-# A shortcut on the Desktop that opens the app.
+chmod +x "$DEST/make_app.sh"
+
+# The app, in ~/Applications so it shows in Launchpad and Spotlight.
+APPS="${KARDEX_APPS_DIR:-$HOME/Applications}"
+"$DEST/make_app.sh" "$APPS"
+APP="$APPS/Kardex Browser.app"
+
+# Replace the old Terminal shortcut with one to the app.
 if [ -z "${KARDEX_NO_SHORTCUT:-}" ] && [ -d "$HOME/Desktop" ]; then
-  DESKTOP_LINK="$HOME/Desktop/Kardex Browser.command"
-  printf '#!/bin/zsh\nexec "%s/Kardex Browser.command"\n' "$DEST" > "$DESKTOP_LINK"
-  chmod +x "$DESKTOP_LINK"
+  rm -f "$HOME/Desktop/Kardex Browser.command"
+  ln -sfn "$APP" "$HOME/Desktop/Kardex Browser"
   echo "Added \"Kardex Browser\" to your Desktop."
 fi
 
-echo "Installed in $DEST"
+echo "Installed in $APP"
+echo "Tip: while it's open, right-click its Dock icon > Options > Keep in Dock."
 if [ -z "${KARDEX_NO_OPEN:-}" ]; then
-  open "$DEST/Kardex Browser.command"
+  open "$APP"
 fi

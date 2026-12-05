@@ -1,6 +1,6 @@
 # Kardex Browser
 
-A small desktop program for doctors to see the nurses' **latest kardex** for every patient on their census. The kardex files come from the wards' Google Drive folders.
+A small Mac and Windows app for doctors to see the nurses' **latest kardex** for every patient on their census. The kardex files come from the wards' Google Drive folders.
 
 Website: https://joeybacus.github.io/kardex/
 
@@ -26,13 +26,14 @@ Open **Terminal** and paste:
 curl -fsSL https://joeybacus.github.io/kardex/install.sh | bash
 ```
 
-This puts the app in `~/KardexBrowser`, adds a **Kardex Browser** shortcut to your Desktop and opens the app. From then on, double-click the shortcut. Run the same line again any time to update; your settings are kept.
+This installs **Kardex Browser.app** in `~/Applications` (so it's in Launchpad and Spotlight), adds a shortcut to your Desktop and opens it. It's a normal Mac app with its own icon and no Terminal window; right-click its Dock icon → Options → **Keep in Dock** to pin it. Run the same line again any time to update; your settings are kept.
 
 ### Download the ZIP (Mac or Windows)
 
 1. Install **Python 3** from <https://www.python.org/downloads/>. On Windows, tick "Add Python to PATH".
 2. Download this project ([ZIP](https://github.com/joeybacus/kardex/archive/refs/heads/main.zip)) and unzip it.
 3. Double-click **`Kardex Browser.command`** (Mac) or **`Kardex Browser.bat`** (Windows). The first run installs `openpyxl` automatically.
+4. Mac, optional: to turn it into a proper app, open Terminal in the unzipped folder and run `./make_app.sh ~/Applications`.
 
 ### Mac: "Not Opened" / "Apple could not verify…"
 
@@ -73,6 +74,14 @@ Each of these must be shared as **"Anyone with the link can view"**. No Google s
 - Your links are saved only on your computer in `~/.kardex_browser/config.json`.
 - Downloaded kardex are cached in `~/.kardex_browser/cache`. Delete that folder any time.
 - Anyone who has a folder's link can see what's in it. Share those links only with your team.
+
+## Build the Mac app yourself
+
+```bash
+./make_app.sh ~/Applications
+```
+
+This makes `Kardex Browser.app` with its own icon (`icon.png`). It runs the Python 3 already on the Mac; errors are logged to `~/.kardex_browser/app.log`.
 
 ## Check the file-name parser
 
