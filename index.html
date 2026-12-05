@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kardex Browser</title>
+<meta name="description" content="See the nurses' latest kardex for every patient on your census, straight from the wards' Google Drive folders.">
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1f; --muted: #5f6368; --line: #e3e3e0;
+    --accent: #1f6f43; --accent-ink: #ffffff; --warn-bg: #ffe3e3; --warn: #a40000; --code: #f0f0ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141516; --card: #1d1f21; --text: #ececec; --muted: #a0a4a8; --line: #2e3134;
+      --accent: #46b47a; --accent-ink: #0d1a12; --warn-bg: #3a1c1c; --warn: #ff8a8a; --code: #26292c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141516; --card: #1d1f21; --text: #ececec; --muted: #a0a4a8; --line: #2e3134;
+    --accent: #46b47a; --accent-ink: #0d1a12; --warn-bg: #3a1c1c; --warn: #ff8a8a; --code: #26292c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 2.1rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.15rem; margin: 36px 0 10px; }
+  p.lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 24px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  a.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none;
+          font-weight: 600; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  a.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  ol, ul { padding-left: 1.3em; margin: 0; }
+  li { margin: 6px 0; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.92em;
+         font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  .demo { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; overflow-x: auto; }
+  .demo table { border-collapse: collapse; width: 100%; min-width: 520px; }
+  .demo th, .demo td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .demo th { color: var(--muted); font-weight: 600; }
+  .demo tr.old td { background: var(--warn-bg); color: var(--warn); }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kardex Browser</h1>
+  <p class="lead">See the nurses' latest kardex for every patient on your census, straight from the wards' Google Drive folders. A free desktop program for Mac and Windows.</p>
+
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/joeybacus/kardex/archive/refs/heads/main.zip">Download (ZIP)</a>
+    <a class="btn" href="https://github.com/joeybacus/kardex">View on GitHub</a>
+  </div>
+  <p class="muted">Needs Python 3 (free from python.org). Nothing to sign in to.</p>
+
+  <h2>What you see</h2>
+  <div class="card demo" aria-label="Example of the patient list, with made-up patients">
+    <table>
+      <tr><th>Patient</th><th>Ward/Bed</th><th>Latest kardex</th><th>Age</th><th>Hosp #</th></tr>
+      <tr><td>SANTOS, MARIO</td><td>ACSU 1</td><td>Dec 05, 2026 06:00 AM</td><td>6 h</td><td>✓ matches</td></tr>
+      <tr><td>REYES, PEDRO</td><td></td><td>Dec 05, 2026 2PM-10PM (in kardex)</td><td>2 h</td><td>✓ matches</td></tr>
+      <tr class="old"><td>CASTRO, LUIS</td><td></td><td>⚠ OLD · Dec 2 (Drive last edit)</td><td>2 days</td><td>✓ matches</td></tr>
+      <tr class="old"><td>NAVARRO, LEO</td><td></td><td>⚠ NO KARDEX FOUND</td><td></td><td></td></tr>
+    </table>
+  </div>
+  <p class="muted">Made-up patients, for illustration.</p>
+
+  <h2>How it works</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Census:</strong> a Google Sheet or <code>.xlsx</code> with the patient name in column B and the hospital number in column C.</li>
+      <li><strong>Kardex folders:</strong> one Google Drive folder per ward, subfolders included. It reads <code>.xlsx</code> files and Google Sheets.</li>
+      <li><strong>Always the newest:</strong> it uses the date and time in the file name. Without one, it uses the <code>DATE:</code> line inside the kardex. Without that, it uses Drive's last-edit date.</li>
+      <li><strong>Old kardex in red:</strong> any patient whose newest kardex is over 24 hours old (you can change this), or who has none.</li>
+      <li><strong>Hospital # check:</strong> compares the number inside the kardex with your census.</li>
+      <li><strong>Search:</strong> find any patient who has a kardex, and look through older versions.</li>
+    </ul>
+  </div>
+
+  <h2>Get started</h2>
+  <div class="card">
+    <ol>
+      <li>Install <a href="https://www.python.org/downloads/">Python 3</a>. On Windows, tick "Add Python to PATH".</li>
+      <li>Download the ZIP above and unzip it.</li>
+      <li>Double-click <code>Kardex Browser.command</code> (Mac) or <code>Kardex Browser.bat</code> (Windows). On a Mac the first time: right-click, then <em>Open</em>.</li>
+      <li>Click <strong>Settings…</strong> and paste your census link and the kardex folder links, one per line. Share each one as "Anyone with the link can view".</li>
+    </ol>
+  </div>
+
+  <h2>Privacy</h2>
+  <div class="card">
+    <ul>
+      <li>The program contains no links and no patient data.</li>
+      <li>Your links stay on your computer in <code>~/.kardex_browser/config.json</code>.</li>
+      <li>Downloaded kardex are cached in <code>~/.kardex_browser/cache</code>. Delete that folder any time.</li>
+      <li>Anyone who has a folder's link can see what's in it. Share those links only with your team.</li>
+    </ul>
+  </div>
+
+  <footer>Kardex Browser · <a href="https://github.com/joeybacus/kardex">source on GitHub</a></footer>
+</main>
+</body>
+</html>
