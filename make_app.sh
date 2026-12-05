@@ -19,6 +19,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
 cp "$SRC/kardex_browser.py" "$APP/Contents/Resources/"
+[ -f "$SRC/logo-mark.png" ] && cp "$SRC/logo-mark.png" "$APP/Contents/Resources/"
 
 # Icon: icon.png (1024 px) -> AppIcon.icns, with tools built into macOS.
 if [ -f "$SRC/icon.png" ] && command -v iconutil >/dev/null; then

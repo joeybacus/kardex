@@ -544,7 +544,7 @@ class Patient:
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("Kardex Browser")
+        self.title("Bacus Kardex Browser")
         self.geometry("1350x800")
         self.cfg = load_config()
         self.kardex: list[Kardex] = []
@@ -565,6 +565,19 @@ class App(tk.Tk):
     def _build(self):
         top = ttk.Frame(self, padding=6)
         top.pack(fill="x")
+        # Logo: window/Dock icon, plus a small mark at the left of the toolbar.
+        self._logo = None
+        logo_path = Path(__file__).with_name("logo-mark.png")
+        if logo_path.exists():
+            try:
+                big = tk.PhotoImage(file=str(logo_path))
+                self.iconphoto(True, big)
+                self._logo = big.subsample(max(1, big.height() // 30))
+                ttk.Label(top, image=self._logo).pack(side="left", padx=(0, 6))
+                ttk.Label(top, text="Bacus Kardex Browser", font=("Helvetica", 14, "bold"),
+                          foreground="#1c4f86").pack(side="left", padx=(0, 14))
+            except tk.TclError:
+                pass
         ttk.Button(top, text="⟳ Refresh", command=self.refresh).pack(side="left")
         ttk.Button(top, text="Settings…", command=self.settings_dialog).pack(side="left", padx=6)
         self.status = tk.StringVar(value="")
